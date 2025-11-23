@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attractive To-Do App</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f2f7ff;
+      display: flex;
+      justify-content: center;
+      padding-top: 40px;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 1rem solid #6378E3;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #3a57e8;
+    }
+
+    .inputBox {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: 2px solid #d0d7ff;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #3a57e8;
+    }
+
+    button {
+      padding: 10px 15px;
+      background: #3a57e8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #2f47c7;
+    }
+
+    ul {
+      margin-top: 20px;
+      padding-left: 0;
+    }
+
+    li {
+      list-style: none;
+      background: #eef2ff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .deleteBtn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .heading {
+    text-align: center;
+    font-family: Poppins, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #3a57e8;   
+    margin-bottom: 20px;
+}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2 class="heading" style="display:flex; align-items:center; justify-content:center; gap:4px;">
+        <img src="todo-logo.png" alt="logo" style="width:3rem;">My To-Do List
+    </h2>
+
+    <div class="inputBox">
+      <input id="taskInput" placeholder="Enter a task..." />
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+<script>
+  function addTask() {
+    let input = document.getElementById("taskInput");
+    let taskText = input.value.trim();
+
+    if (taskText === "") {
+      return; // do nothing if empty
+    }
+
+    let li = document.createElement("li");
+    li.textContent = taskText;
+
+    // create delete button
+    let delBtn = document.createElement("button");
+    delBtn.textContent = "X";
+    delBtn.className = "deleteBtn";
+
+    delBtn.onclick = function () {
+      li.remove(); // remove the task
+    };
+
+    li.appendChild(delBtn);
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = ""; // clear input
+  }
+</script>
+
+
+</body>
+</html>
