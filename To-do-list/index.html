@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attractive To-Do App</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h2 class="heading" style="display:flex; align-items:center; justify-content:center; gap:8px;">
+      <img src="todo-logo.png" alt="logo" style="width:3rem;">
+      My To-Do List
+    </h2>
+
+```
+<div class="inputBox">
+  <input id="taskInput" placeholder="Enter a task..." />
+  <button onclick="addTask()">Add</button>
+</div>
+
+<ul id="taskList"></ul>
+```
+
+  </div>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("taskInput");
+      let taskText = input.value.trim();
+
+      if (taskText === "") {
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.textContent = taskText;
+
+      let delBtn = document.createElement("button");
+      delBtn.textContent = "X";
+      delBtn.className = "deleteBtn";
+
+      delBtn.onclick = function () {
+        li.remove();
+      };
+
+      li.appendChild(delBtn);
+      document.getElementById("taskList").appendChild(li);
+
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
